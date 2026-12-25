@@ -5,7 +5,7 @@
 #   2. arethetypeswrong   — type resolution across node10/node16/bundler.
 #   3. bundle-size budget — gzip size of the FESM bundles (scripts/check-size.mjs).
 #
-# Uses npx (no persistent devDeps). Mirrors the /release-check gate; wired into CI.
+# Uses npx with pinned versions (no persistent devDeps; no floating @latest in CI). Mirrors the /release-check gate; wired into CI.
 #
 # attw notes (ng-packagr partial-Ivy is ESM-only with a single .d.ts):
 #   • cjs-resolves-to-esm / false-cjs — expected "Masquerading as CJS" for Angular libs;
@@ -20,10 +20,10 @@ if [ ! -d "$DIST" ]; then
 fi
 
 echo "▶ publint"
-npx -y publint@latest "$DIST"
+npx -y publint@0.3.25 "$DIST"
 
 echo "▶ arethetypeswrong"
-( cd "$DIST" && npx -y @arethetypeswrong/cli@latest --pack . \
+( cd "$DIST" && npx -y @arethetypeswrong/cli@0.18.6 --pack . \
     --ignore-rules cjs-resolves-to-esm false-cjs \
     --exclude-entrypoints ./styles/scheduler )
 
