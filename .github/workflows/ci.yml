@@ -7,6 +7,10 @@ on:
   pull_request:
     branches: [main]
 
+# Least privilege: jobs get a read-only token unless they opt in (publish adds id-token).
+permissions:
+  contents: read
+
 jobs:
   # ---- Quality gates + build the publishable tarball -----------------------
   build:
@@ -15,7 +19,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Node 22: patched dev toolchain deps (tar 8 via @angular/cli) require Node >= 22.
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run lint
